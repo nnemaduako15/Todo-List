@@ -1,4 +1,5 @@
 
+
 @import url(https://fonts.googleapis.com/css?family=Roboto+Condensed:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
 
 :root {
@@ -38,12 +39,15 @@ body {
     border: none;
     position: absolute;
     right: 0.5rem;
-    bottom: 0.5rem;
+    bottom: 1.2rem;
 }
 h1, h2, h3, h4, h5, h6, p {
     margin: 0;
 }
 
+h2 {
+    font-family: 'Times New Roman', Times, serif;
+}
 /* Todo Container*/
 
 .todo {
@@ -77,6 +81,7 @@ h2{
     border-radius: 0.5rem;
     padding: 1.25rem;
     font-size: 1rem;
+    margin-bottom: 0.7rem;
 }
 
 input[type="text"]::placeholder{
@@ -98,10 +103,20 @@ li {
     display: flex;
     flex-direction: column;
     gap: 1.2rem;
-    padding: 1.3rem;
+    padding-left: none ;
 }
 
 #todoList p {
+    display: flex;
+    gap: 0.5rem;
+    padding-left: 0.6rem;
+    padding-top: 0.4rem;
+    color: var(--primary-color);
+    align-items: center;
+    /*font-weight: 405;*/
+}
+
+#todoList .disabled{
     color: #8f98a8;
 }
 
@@ -110,12 +125,20 @@ li {
     text-decoration: line-through;
 }
 
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+}
+
 input[type="checkbox"]::before{
-    content: "/2713";
+    content: "\2713";
     display: inline-block;
-    width: 2rem;
-    height: 2rem;
-    font-size: 1.7rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 1.2rem;
+    line-height: 1.5rem;
     text-align: center;
     border: 0.06rem solid var(--grey-border);
     border-radius: 50%;
@@ -123,7 +146,7 @@ input[type="checkbox"]::before{
 
 }
 
-input[type="checkbox"]::before::after{
+input[type="checkbox"]:checked::before{
     color: var(--white);
     background-color: var(--green);
     border: 0.06rem solid var(--green);
